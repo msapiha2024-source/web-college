@@ -1,0 +1,36 @@
+:root {
+  --sage-bg: #eef3ee;
+  --sage-grid: rgba(20, 54, 40, 0.055);
+  --surface: #ffffff;
+  --surface-tint: #f7faf7;
+  --forest: #143628;
+  --forest-dark: #0e261c;
+  --forest-soft: #dff0e6;
+  --gold: #b87d14;
+  --gold-soft: #fcf3db;
+  --danger: #b91c1c;
+  --danger-soft: #fee2e2;
+  --ink: #16221c;
+  --ink-muted: #4b5e54;
+  --border: #d2ded4;
+  --border-strong: #b4c8b8;
+  --font-display: 'Bricolage Grotesque', -apple-system, sans-serif;
+  --font-sans: 'DM Sans', -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  color: var(--ink);
+  background-color: var(--sage-bg);
+  background-image:
+    linear-gradient(to right, var(--sage-grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--sage-grid) 1px, transparent 1px);
+  background-size: 32px 32px;
+  min-height: 100vh;
+}
