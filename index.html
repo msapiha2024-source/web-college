@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Web-програмування — Максим Сапіга (КН-310)</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top-strip">
+    <div class="top-strip__inner">
+      <a href="index.html" class="mark-group">
+        <span class="mark-square">MS</span>
+        <span class="mark-text">Максим Сапіга</span>
+      </a>
+      <div class="strip-actions">
+        <span class="strip-badge">КН-310 · ID #19</span>
+        <a class="btn-forest" href="https://github.com/msapiha2024-source/web-college" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+          <span>GitHub</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-wrap">
+    <section class="split-hero">
+      <div class="hero-left">
+        <span class="hero-eyebrow">ФКІТ НУ «Львівська політехніка» · 2026</span>
+        <h1 class="hero-title">Реєстр лабораторних робіт з Web-програмування</h1>
+        <p class="hero-sub">
+          Повний набір практичних робіт курсу: адаптивна верстка SCSS/Grid, JavaScript ES6+, DOM та Fetch API, TypeScript/Webpack, Angular 21 SPA і власний Node.js / Express + Swagger бекенд.
+        </p>
+      </div>
+      <div class="hero-terminal" aria-label="Картка профілю студента">
+        <div class="term-dots"><span></span><span></span><span></span></div>
+        <div class="term-lines">
+          <span class="term-dim">// student-profile.json</span><br>
+          {<br>
+          &nbsp;&nbsp;<span class="term-key">"student"</span>: <span class="term-val">"Максим Сапіга"</span>,<br>
+          &nbsp;&nbsp;<span class="term-key">"group"</span>: <span class="term-val">"КН-310"</span>,<br>
+          &nbsp;&nbsp;<span class="term-key">"userId"</span>: <span class="term-val">19</span>,<br>
+          &nbsp;&nbsp;<span class="term-key">"modules"</span>: <span class="term-val">"Lab 03 — Lab 11"</span><br>
+          }
+        </div>
+      </div>
+    </section>
+
+    <div class="index-controls">
+      <div class="seg-tabs" id="segTabs">
+        <button type="button" class="seg-btn is-on" data-group="all">Усі роботи</button>
+        <button type="button" class="seg-btn" data-group="ui">Верстка та JS</button>
+        <button type="button" class="seg-btn" data-group="app">API, TS & Angular</button>
+        <button type="button" class="seg-btn" data-group="srv">Node & Express</button>
+      </div>
+      <span class="index-count" id="shownCount">Показано: 9 робіт</span>
+    </div>
+
+    <section class="index-list" id="labRows">
+      <article class="index-row" data-group="ui">
+        <div class="row-code">
+          <span class="row-num">LAB.03</span>
+          <span class="row-tag">Layout</span>
+        </div>
+        <div class="row-body">
+          <h3>Адаптивна верстка на CSS Grid та SCSS</h3>
+          <p>Новинний розділ університету з адаптивними точками перелому (1 / 2 / 4 колонки), картою брейкпоінтів та SCSS-міксинами.</p>
+          <div class="stack-pills">
+            <span class="stack-pill">CSS Grid</span>
+            <span class="stack-pill">SCSS</span>
+            <span class="stack-pill">Breakpoints</span>
+          </div>
+        </div>
+        <div class="row-actions">
+          <a href="lab3/index.html" class="btn-forest">Відкрити →</a>
+          <a href="https://github.com/msapiha2024-source/web-college/tree/main/lab3" target="_blank" rel="noopener noreferrer" class="btn-sage">Код на GitHub ↗</a>
+        </div>
+      </article>
+
+      <article class="index-row" data-group="ui">
+        <div class="row-code">
+          <span class="row-num">LAB.04</span>
+          <span class="row-tag">JavaScript</span>
+        </div>
+        <div class="row-body">
+          <h3>Функції, рекурсія, замикання та функції вищого порядку</h3>
+          <p>Декларації, функціональні вирази, стрілочні функції, рекурсивні суми, замикання й обробка <code>Set</code> із інтерактивною перевіркою.</p>
+          <div class="stack-pills">
+            <span class="stack-pill">ES6+</span>
+            <span class="stack-pill">Recursion</span>
+            <span class="stack-pill">Closures</span>
+          </div>
+        </div>
+        <div class="row-actions">
+          <a href="lab4/index.html" class="btn-forest">Відкрити →</a>
+          <a href="https://github.com/msapiha2024-source/web-college/tree/main/lab4" target="_blank" rel="noopener noreferrer" class="btn-sage">Код на GitHub ↗</a>
+        </div>
+      </article>
+
+      <article class="index-row" data-group="ui">
+        <div class="row-code">
+          <span class="row-num">LAB.05</span>
+          <span class="row-tag">OOP</span>
+        </div>
+        <div class="row-body">
+          <h3>Об'єктно-орієнтоване програмування в JavaScript</h3>
+          <p>Ієрархія ES6-класів зі спадкуванням і модульним експортом для онлайн-магазину та системи обліку навчальних курсів.</p>
+          <div class="stack-pills">
+            <span class="stack-pill">ES6 Classes</span>
+            <span class="stack-pill">Modules</span>
+            <span class="stack-pill">Inheritance</span>
+          </div>
+        </div>
+        <div class="row-actions">
+          <a href="lab5/index.html" class="btn-forest">Відкрити →</a>
+          <a href="https://github.com/msapiha2024-source/web-college/tree/main/lab5" target="_blank" rel="noopener noreferrer" class="btn-sage">Код на GitHub ↗</a>
+        </div>
+      </article>
+
+      <article class="index-row" data-group="ui">
+        <div class="row-code">
+          <span class="row-num">LAB.06</span>
+          <span class="row-tag">DOM</span>
+        </div>
+        <div class="row-body">
+          <h3>Інтерактивний менеджер завдань (DOM & Events)</h3>
+          <p>Додавання, редагування, завершення та видалення карток завдань через <code>&lt;template&gt;</code>, SVG-спрайт і делегування подій.</p>
+          <div class="stack-pills">
+            <span class="stack-pill">DOM API</span>
+            <span class="stack-pill">Delegation</span>
+            <span class="stack-pill">SVG Sprite</span>
+          </div>
+        </div>
+        <div class="row-actions">
+          <a href="lab6/index.html" class="btn-forest">Відкрити →</a>
+          <a href="https://github.com/msapiha2024-source/web-college/tree/main/lab6" target="_blank" rel="noopener noreferrer" class="btn-sage">Код на GitHub ↗</a>
+        </div>
+      </article>
+
+      <article class="index-row" data-group="app">
+        <div class="row-code">
+          <span class="row-num">LAB.07</span>
+          <span class="row-tag">Fetch API</span>
+        </div>
+        <div class="row-body">
+          <h3>Завантаження та синхронізація даних із MockAPI</h3>
+          <p>Асинхронний CRUD через <code>fetch()</code> і <code>async/await</code> із прив'язкою до <code>userId: 19</code> та миттєвим фільтром карток.</p>
+          <div class="stack-pills">
+            <span class="stack-pill">Fetch API</span>
+            <span class="stack-pill">Async/Await</span>
+            <span class="stack-pill">ID #19</span>
+          </div>
+        </div>
+        <div class="row-actions">
+          <a href="lab7/index.html" class="btn-forest">Відкрити →</a>
+          <a href="https://github.com/msapiha2024-source/web-college/tree/main/lab7" target="_blank" rel="noopener noreferrer" class="btn-sage">Код на GitHub ↗</a>
+        </div>
+      </article>
+
+      <article class="index-row" data-group="app">
+        <div class="row-code">
+          <span class="row-num">LAB.08</span>
+          <span class="row-tag">TypeScript</span>
+        </div>
+        <div class="row-body">
+          <h3>TypeScript, Webpack 5 та патерн Repository</h3>
+          <p>Типізований інтерфейс <code>Todo</code>, абстракція <code>TodoRepository</code>, реалізація <code>ApiTodoRepository</code> та production-бандл Webpack.</p>
+          <div class="stack-pills">
+            <span class="stack-pill">TypeScript</span>
+            <span class="stack-pill">Webpack 5</span>
+            <span class="stack-pill">Repository</span>
+          </div>
+        </div>
+        <div class="row-actions">
+          <a href="lab8/index.html" class="btn-forest">Відкрити →</a>
+          <a href="https://github.com/msapiha2024-source/web-college/tree/main/lab8" target="_blank" rel="noopener noreferrer" class="btn-sage">Код на GitHub ↗</a>
+        </div>
+      </article>
+
+      <article class="index-row" data-group="app">
+        <div class="row-code">
+          <span class="row-num">LAB.09</span>
+          <span class="row-tag">Angular 21</span>
+        </div>
+        <div class="row-body">
+          <h3>SPA-застосунок Todo List на Angular 21</h3>
+          <p>Standalone-компоненти, Signals із <code>computed</code>-фільтрацією, сервіс <code>TodoService</code> на <code>HttpClient</code> + RxJS (ID #19).</p>
+          <div class="stack-pills">
+            <span class="stack-pill">Angular 21</span>
+            <span class="stack-pill">Signals</span>
+            <span class="stack-pill">RxJS</span>
+          </div>
+        </div>
+        <div class="row-actions">
+          <a href="lab9/dist/lab9/browser/index.html" class="btn-forest">Відкрити →</a>
+          <a href="https://github.com/msapiha2024-source/web-college/tree/main/lab9" target="_blank" rel="noopener noreferrer" class="btn-sage">Код на GitHub ↗</a>
+        </div>
+      </article>
+
+      <article class="index-row index-row--api" data-group="srv">
+        <div class="row-code">
+          <span class="row-num">LAB.10</span>
+          <span class="row-tag">Node.js</span>
+        </div>
+        <div class="row-body">
+          <h3>Серверний застосунок на чистому Node.js</h3>
+          <p>Автономний HTTP-сервер на базі модуля <code>http</code>, ES Modules, CORS-заголовки та JSON-видача списку <code>TodoItem</code> (<code>userId: 19</code>).</p>
+          <div class="stack-pills">
+            <span class="stack-pill">Node.js</span>
+            <span class="stack-pill">HTTP Module</span>
+            <span class="stack-pill">CORS</span>
+          </div>
+        </div>
+        <div class="row-actions">
+          <a href="lab10/index.html" class="btn-forest">Відкрити →</a>
+          <a href="https://github.com/msapiha2024-source/web-college/tree/main/lab10" target="_blank" rel="noopener noreferrer" class="btn-sage">Код на GitHub ↗</a>
+        </div>
+      </article>
+
+      <article class="index-row index-row--api" data-group="srv">
+        <div class="row-code">
+          <span class="row-num">LAB.11</span>
+          <span class="row-tag">Express API</span>
+        </div>
+        <div class="row-body">
+          <h3>CRUD REST API на Express.js та документація Swagger UI</h3>
+          <p>Повний набір операцій <code>GET / POST / PUT / DELETE</code>, валідація обов'язкових полів, HTTP-статуси та OpenAPI 3.0 документація за маршрутом <code>/api-docs</code>.</p>
+          <div class="stack-pills">
+            <span class="stack-pill">Express 5</span>
+            <span class="stack-pill">Swagger UI</span>
+            <span class="stack-pill">OpenAPI 3.0</span>
+            <span class="stack-pill">CRUD</span>
+          </div>
+        </div>
+        <div class="row-actions">
+          <a href="lab11/index.html" class="btn-forest">Відкрити →</a>
+          <a href="https://github.com/msapiha2024-source/web-college/tree/main/lab11" target="_blank" rel="noopener noreferrer" class="btn-sage">Код на GitHub ↗</a>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-bottom">
+    <span>© 2026 Максим Сапіга · КН-310 (ID #19)</span>
+    <a href="https://github.com/msapiha2024-source/web-college" target="_blank" rel="noopener noreferrer">github.com/msapiha2024-source/web-college ↗</a>
+  </footer>
+
+  <script>
+    const tabs = document.querySelectorAll('#segTabs .seg-btn');
+    const rows = document.querySelectorAll('#labRows .index-row');
+    const counter = document.getElementById('shownCount');
+
+    tabs.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        tabs.forEach((b) => b.classList.remove('is-on'));
+        btn.classList.add('is-on');
+        const group = btn.dataset.group;
+        let visible = 0;
+        rows.forEach((row) => {
+          const show = group === 'all' || row.dataset.group === group;
+          row.classList.toggle('is-hidden', !show);
+          if (show) visible++;
+        });
+        counter.textContent = `Показано: ${visible} робіт`;
+      });
+    });
+  </script>
+</body>
+</html>
