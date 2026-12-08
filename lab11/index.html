@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Лабораторна робота №11 — Express.js CRUD REST API & Swagger UI</title>
+  <link rel="stylesheet" href="../styles.css">
+  <style>
+    .host-bar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 16px; }
+    .host-bar input { flex: 1; min-width: 220px; padding: 9px 12px; border: 1.5px solid var(--border-strong); border-radius: 8px; font-family: var(--font-mono); font-size: 13px; }
+    .id-num { width: 68px; padding: 7px 10px; border: 1.5px solid var(--border-strong); border-radius: 8px; font-family: var(--font-mono); font-size: 13px; }
+    .ep-line { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; padding: 12px 14px; background: var(--surface-tint); border: 1px solid var(--border); border-radius: 10px; margin-bottom: 10px; }
+    .badge-m { display: inline-block; min-width: 64px; text-align: center; font-family: var(--font-mono); font-size: 11.5px; font-weight: 600; padding: 4px 8px; border-radius: 5px; margin-right: 8px; }
+    .m-get { background: var(--forest-soft); color: var(--forest); }
+    .m-post { background: var(--lime-soft); color: var(--lime); }
+    .m-put { background: var(--gold-soft); color: var(--gold); }
+    .m-del { background: var(--danger-soft); color: var(--danger); }
+    .ep-url { font-family: var(--font-mono); font-weight: 600; font-size: 13.5px; }
+    .json-ed { width: 100%; min-height: 146px; padding: 12px; border: 1.5px solid var(--border-strong); border-radius: 10px; font-family: var(--font-mono); font-size: 13px; background: var(--surface-tint); resize: vertical; }
+    .row-grp { display: flex; align-items: center; gap: 8px; }
+    .out-wrap { display: none; margin-top: 16px; }
+    .out-wrap.is-on { display: block; }
+  </style>
+</head>
+<body>
+  <header class="top-strip">
+    <div class="top-strip__inner">
+      <a href="../index.html" class="mark-group">
+        <span class="mark-square">MS</span>
+        <span class="mark-text">← Реєстр робіт</span>
+      </a>
+      <a href="https://github.com/msapiha2024-source/web-college/tree/main/lab11" target="_blank" rel="noopener noreferrer" class="btn-sage">Код на GitHub ↗</a>
+    </div>
+  </header>
+
+  <main class="sub-wrap">
+    <header class="sub-intro">
+      <span class="hero-eyebrow">LAB 11 · Express 5 + OpenAPI 3.0 · Максим Сапіга (КН-310, #19)</span>
+      <h1>CRUD REST API та документація Swagger UI</h1>
+      <p>Реалізація <code>GET</code>, <code>POST</code>, <code>PUT</code> і <code>DELETE</code> для ресурсу <code>TodoItem</code> із документацією на <code>/api-docs</code>.</p>
+    </header>
+
+    <section class="sage-card">
+      <h2>CRUD HTTP-клієнт</h2>
+      <div class="host-bar">
+        <input id="serverUrl" type="text" value="http://localhost:3000" placeholder="http://localhost:3000 або https://...onrender.com">
+        <button type="button" class="btn-sage" onclick="setHost('http://localhost:3000')">Локальний</button>
+        <button type="button" class="btn-sage" onclick="setHost('https://sapiha-web-lab11.onrender.com')">Render Cloud</button>
+        <button type="button" class="btn-forest" style="background: var(--gold);" onclick="openSwagger()">Swagger UI (/api-docs) ↗</button>
+      </div>
+
+      <div class="ep-line">
+        <div><span class="badge-m m-get">GET</span><span class="ep-url">/api/v1/todoItem</span></div>
+        <button type="button" class="btn-forest" onclick="execReq('GET', '/api/v1/todoItem')">Отримати всі →</button>
+      </div>
+
+      <div class="ep-line">
+        <div><span class="badge-m m-get">GET</span><span class="ep-url">/api/v1/todoItem/:id</span></div>
+        <div class="row-grp">
+          <input id="getId" class="id-num" value="1" aria-label="ID GET">
+          <button type="button" class="btn-forest" onclick="execReq('GET', '/api/v1/todoItem/' + encodeURIComponent(document.getElementById('getId').value))">Знайти →</button>
+        </div>
+      </div>
+
+      <div class="ep-line">
+        <div><span class="badge-m m-post">POST</span><span class="ep-url">/api/v1/todoItem</span></div>
+        <button type="button" class="btn-forest" style="background: var(--lime);" onclick="execReq('POST', '/api/v1/todoItem', true)">Створити (201) →</button>
+      </div>
+
+      <div class="ep-line">
+        <div><span class="badge-m m-put">PUT</span><span class="ep-url">/api/v1/todoItem/:id</span></div>
+        <div class="row-grp">
+          <input id="putId" class="id-num" value="1" aria-label="ID PUT">
+          <button type="button" class="btn-forest" style="background: var(--gold);" onclick="execReq('PUT', '/api/v1/todoItem/' + encodeURIComponent(document.getElementById('putId').value), true)">Оновити (200) →</button>
+        </div>
+      </div>
+
+      <div class="ep-line">
+        <div><span class="badge-m m-del">DELETE</span><span class="ep-url">/api/v1/todoItem/:id</span></div>
+        <div class="row-grp">
+          <input id="delId" class="id-num" value="1" aria-label="ID DELETE">
+          <button type="button" class="btn-forest" style="background: var(--danger);" onclick="execReq('DELETE', '/api/v1/todoItem/' + encodeURIComponent(document.getElementById('delId').value))">Видалити (204) →</button>
+        </div>
+      </div>
+
+      <div style="margin-top: 14px;">
+        <label for="bodyInput" style="display:block; font-family:var(--font-mono); font-size:12px; color:var(--ink-muted); margin-bottom:6px;">JSON-тіло запиту (POST / PUT):</label>
+        <textarea id="bodyInput" class="json-ed">{
+  "userId": 19,
+  "title": "Перевірити Express CRUD API",
+  "description": "Тест маршрутів через Swagger UI",
+  "tag": "Навчання",
+  "deadline": "2026-12-22",
+  "isDone": false
+}</textarea>
+      </div>
+
+      <div id="outWrap" class="out-wrap">
+        <div style="display:flex; justify-content:space-between; font-size:13px; margin-bottom:6px;">
+          <strong id="stText">Запит...</strong>
+          <span id="msText" style="font-family:var(--font-mono); color:var(--ink-soft);"></span>
+        </div>
+        <pre class="term-output" id="outData"></pre>
+      </div>
+    </section>
+
+    <section class="sage-card">
+      <h2>Запуск</h2>
+      <pre class="term-output">cd lab11
+npm install
+npm run dev
+# Swagger UI: http://localhost:3000/api-docs</pre>
+    </section>
+  </main>
+
+  <script>
+    function getBase() { return document.getElementById('serverUrl').value.trim().replace(/\/$/, ''); }
+    function setHost(u) { document.getElementById('serverUrl').value = u; }
+    function openSwagger() { window.open(getBase() + '/api-docs', '_blank', 'noopener,noreferrer'); }
+    async function execReq(method, path, hasBody = false) {
+      const url = getBase() + path;
+      const wrap = document.getElementById('outWrap');
+      const st = document.getElementById('stText');
+      const ms = document.getElementById('msText');
+      const out = document.getElementById('outData');
+      wrap.classList.add('is-on');
+      st.textContent = `${method} ${url}`;
+      out.textContent = 'Завантаження...';
+      const opts = { method, headers: { Accept: 'application/json' } };
+      if (hasBody) {
+        opts.headers['Content-Type'] = 'application/json';
+        opts.body = document.getElementById('bodyInput').value;
+      }
+      const t0 = performance.now();
+      try {
+        const res = await fetch(url, opts);
+        ms.textContent = `${Math.round(performance.now() - t0)} мс · HTTP ${res.status}`;
+        if (res.status === 204) {
+          st.textContent = 'HTTP 204 No Content (видалено)';
+          out.textContent = '(Тіло відповіді відсутнє)';
+          return;
+        }
+        const txt = await res.text();
+        const ct = res.headers.get('content-type') || '';
+        st.textContent = `HTTP ${res.status} ${res.statusText}`;
+        out.textContent = ct.includes('json') && txt ? JSON.stringify(JSON.parse(txt), null, 2) : txt;
+      } catch (err) {
+        ms.textContent = `${Math.round(performance.now() - t0)} мс`;
+        st.textContent = 'Помилка підключення';
+        out.textContent = `Не вдалося підключитися до ${url}\n${err.message}`;
+      }
+    }
+  </script>
+</body>
+</html>
