@@ -43,9 +43,9 @@
     <section class="sage-card">
       <h2>CRUD HTTP-клієнт</h2>
       <div class="host-bar">
-        <input id="serverUrl" type="text" value="http://localhost:3000" placeholder="http://localhost:3000 або https://...onrender.com">
+        <input id="serverUrl" type="text" value="https://sapiha-web-lab11.onrender.com" placeholder="https://...onrender.com або http://localhost:3000">
+        <button type="button" class="btn-forest" onclick="setHost('https://sapiha-web-lab11.onrender.com')">Render Live</button>
         <button type="button" class="btn-sage" onclick="setHost('http://localhost:3000')">Локальний</button>
-        <button type="button" class="btn-sage" onclick="setHost('https://sapiha-web-lab11.onrender.com')">Render Cloud</button>
         <button type="button" class="btn-forest" style="background: var(--gold);" onclick="openSwagger()">Swagger UI (/api-docs) ↗</button>
       </div>
 
@@ -105,7 +105,13 @@
     </section>
 
     <section class="sage-card">
-      <h2>Запуск</h2>
+      <h2>Активний сервіс на Render.com</h2>
+      <p style="margin: 0 0 8px; font-size: 14px;">
+        Swagger UI: <a href="https://sapiha-web-lab11.onrender.com/api-docs" target="_blank" rel="noopener noreferrer" style="color:var(--gold); font-weight:700;">https://sapiha-web-lab11.onrender.com/api-docs ↗</a>
+      </p>
+      <p style="margin: 0 0 14px; font-size: 14px;">
+        REST API: <a href="https://sapiha-web-lab11.onrender.com/api/v1/todoItem" target="_blank" rel="noopener noreferrer" style="color:var(--forest); font-weight:700;">https://sapiha-web-lab11.onrender.com/api/v1/todoItem ↗</a>
+      </p>
       <pre class="term-output">cd lab11
 npm install
 npm run dev
@@ -150,6 +156,7 @@ npm run dev
         out.textContent = `Не вдалося підключитися до ${url}\n${err.message}`;
       }
     }
+    window.addEventListener('DOMContentLoaded', () => execReq('GET', '/api/v1/todoItem'));
   </script>
 </body>
 </html>

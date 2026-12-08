@@ -16,8 +16,8 @@
 | 07 | Fetch API та інтеграція з MockAPI (`userId: 19`) | [lab7](https://msapiha2024-source.github.io/web-college/lab7/) |
 | 08 | TypeScript, Webpack 5 та патерн Repository (`userId: 19`) | [lab8](https://msapiha2024-source.github.io/web-college/lab8/) |
 | 09 | Angular 21 SPA Todo List (`userId: 19`) | [lab9](https://msapiha2024-source.github.io/web-college/lab9/dist/lab9/browser/) |
-| 10 | HTTP-сервер на Node.js та CORS (`userId: 19`) | [lab10](https://msapiha2024-source.github.io/web-college/lab10/) |
-| 11 | CRUD REST API на Express.js та Swagger UI (`userId: 19`) | [lab11](https://msapiha2024-source.github.io/web-college/lab11/) |
+| 10 | HTTP-сервер на Node.js та CORS (`userId: 19`) | [lab10](https://msapiha2024-source.github.io/web-college/lab10/) · [Render API](https://sapiha-web-lab10.onrender.com/api/v1/todoItem) |
+| 11 | CRUD REST API на Express.js та Swagger UI (`userId: 19`) | [lab11](https://msapiha2024-source.github.io/web-college/lab11/) · [Swagger UI](https://sapiha-web-lab11.onrender.com/api-docs) |
 
 ## Локальний запуск серверів
 
