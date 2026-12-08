@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Лабораторна робота №10 — Node.js HTTP Server</title>
+  <link rel="stylesheet" href="../styles.css">
+  <style>
+    .host-bar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 16px; }
+    .host-bar input { flex: 1; min-width: 220px; padding: 9px 12px; border: 1.5px solid var(--border-strong); border-radius: 8px; font-family: var(--font-mono); font-size: 13px; }
+    .ep-line { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; padding: 12px 14px; background: var(--surface-tint); border: 1px solid var(--border); border-radius: 10px; margin-bottom: 10px; }
+    .badge-m { display: inline-block; font-family: var(--font-mono); font-size: 11.5px; font-weight: 600; padding: 3px 8px; border-radius: 5px; margin-right: 8px; }
+    .m-get { background: var(--forest-soft); color: var(--forest); }
+    .m-opt { background: var(--gold-soft); color: var(--gold); }
+    .ep-url { font-family: var(--font-mono); font-weight: 600; font-size: 13.5px; }
+    .out-wrap { display: none; margin-top: 16px; }
+    .out-wrap.is-on { display: block; }
+  </style>
+</head>
+<body>
+  <header class="top-strip">
+    <div class="top-strip__inner">
+      <a href="../index.html" class="mark-group">
+        <span class="mark-square">MS</span>
+        <span class="mark-text">← Реєстр робіт</span>
+      </a>
+      <a href="https://github.com/msapiha2024-source/web-college/tree/main/lab10" target="_blank" rel="noopener noreferrer" class="btn-sage">Код на GitHub ↗</a>
+    </div>
+  </header>
+
+  <main class="sub-wrap">
+    <header class="sub-intro">
+      <span class="hero-eyebrow">LAB 10 · Node.js HTTP & CORS · Максим Сапіга (КН-310, #19)</span>
+      <h1>Серверний застосунок на Node.js</h1>
+      <p>Модуль <code>http</code>, ES Modules, preflight CORS та JSON-ендпоінт <code>/api/v1/todoItem</code>.</p>
+    </header>
+
+    <section class="sage-card">
+      <h2>Тестер HTTP-запитів</h2>
+      <div class="host-bar">
+        <input id="serverUrl" type="text" value="http://localhost:3000" placeholder="http://localhost:3000 або https://...onrender.com">
+        <button type="button" class="btn-sage" onclick="setHost('http://localhost:3000')">Локальний</button>
+        <button type="button" class="btn-sage" onclick="setHost('https://sapiha-web-lab10.onrender.com')">Render Cloud</button>
+      </div>
+
+      <div class="ep-line">
+        <div>
+          <span class="badge-m m-get">GET</span>
+          <span class="ep-url">/</span>
+          <span style="color: var(--ink-muted); font-size: 13px; margin-left: 8px;">HTML статус сервера</span>
+        </div>
+        <button type="button" class="btn-forest" onclick="runGet('/')">Перевірити →</button>
+      </div>
+
+      <div class="ep-line">
+        <div>
+          <span class="badge-m m-get">GET</span>
+          <span class="ep-url">/api/v1/todoItem</span>
+          <span style="color: var(--ink-muted); font-size: 13px; margin-left: 8px;">Список завдань у JSON (userId: 19)</span>
+        </div>
+        <button type="button" class="btn-forest" onclick="runGet('/api/v1/todoItem')">Отримати JSON →</button>
+      </div>
+
+      <div class="ep-line">
+        <div>
+          <span class="badge-m m-opt">OPTIONS</span>
+          <span class="ep-url">/api/v1/todoItem</span>
+          <span style="color: var(--ink-muted); font-size: 13px; margin-left: 8px;">CORS preflight</span>
+        </div>
+        <span class="badge-m m-get">204 No Content</span>
+      </div>
+
+      <div id="outWrap" class="out-wrap">
+        <div style="display:flex; justify-content:space-between; font-size:13px; margin-bottom:6px;">
+          <strong id="stText">Запит...</strong>
+          <span id="msText" style="font-family:var(--font-mono); color:var(--ink-soft);"></span>
+        </div>
+        <pre class="term-output" id="outData"></pre>
+      </div>
+    </section>
+
+    <section class="sage-card">
+      <h2>Запуск</h2>
+      <pre class="term-output">cd lab10
+npm start
+# http://localhost:3000/api/v1/todoItem</pre>
+    </section>
+  </main>
+
+  <script>
+    function setHost(u) {
+      document.getElementById('serverUrl').value = u;
+    }
+    async function runGet(path) {
+      const url = document.getElementById('serverUrl').value.trim().replace(/\/$/, '') + path;
+      const wrap = document.getElementById('outWrap');
+      const st = document.getElementById('stText');
+      const ms = document.getElementById('msText');
+      const out = document.getElementById('outData');
+      wrap.classList.add('is-on');
+      st.textContent = `GET ${url}`;
+      out.textContent = 'Завантаження...';
+      const t0 = performance.now();
+      try {
+        const res = await fetch(url);
+        ms.textContent = `${Math.round(performance.now() - t0)} мс · HTTP ${res.status}`;
+        const txt = await res.text();
+        const ct = res.headers.get('content-type') || '';
+        st.textContent = `HTTP ${res.status} (${ct.includes('json') ? 'JSON' : 'HTML'})`;
+        out.textContent = ct.includes('json') ? JSON.stringify(JSON.parse(txt), null, 2) : txt;
+      } catch (err) {
+        ms.textContent = `${Math.round(performance.now() - t0)} мс`;
+        st.textContent = 'Помилка підключення';
+        out.textContent = `Не вдалося підключитися до ${url}\n${err.message}`;
+      }
+    }
+  </script>
+</body>
+</html>
