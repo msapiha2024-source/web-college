@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Лабораторна робота №3 — Новини НУЛП (CSS Grid + SCSS)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="header-bar">
+    <div class="header-bar__inner">
+      <div class="header-bar__brand">
+        <img src="images/lpnu-logo.svg" alt="НУ Львівська політехніка">
+        <span>НУ «Львівська політехніка» · Новини</span>
+      </div>
+      <nav class="header-bar__nav">
+        <a href="../index.html">← До реєстру</a>
+        <a href="https://github.com/msapiha2024-source/web-college/tree/main/lab3" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-container">
+    <div class="section-bar">
+      <h1>Новини університету</h1>
+      <span class="section-bar__meta">LAB 03 · 1 / 2 / 4 cols (SCSS) · Максим Сапіга</span>
+    </div>
+
+    <section class="news-grid" aria-label="Новини університету">
+      <article class="news-card">
+        <div class="news-card__pic">
+          <img class="news-card__img" src="images/news_1.jpg" alt="Новина 1">
+          <span class="news-card__tag">Освіта</span>
+        </div>
+        <div class="news-card__body">
+          <span class="news-card__date">18.09.2026 · 23:05</span>
+          <h3 class="news-card__title">Студентські команди факультету представили власні вебпродукти на демо-дні</h3>
+          <span class="news-card__cta">Читати повністю →</span>
+        </div>
+      </article>
+
+      <article class="news-card">
+        <div class="news-card__pic">
+          <img class="news-card__img" src="images/news_2.jpg" alt="Новина 2">
+          <span class="news-card__tag">Наука</span>
+        </div>
+        <div class="news-card__body">
+          <span class="news-card__date">18.09.2026 · 16:10</span>
+          <h3 class="news-card__title">Оновлення технічної бази лабораторій програмної інженерії та баз даних</h3>
+          <span class="news-card__cta">Читати повністю →</span>
+        </div>
+      </article>
+
+      <article class="news-card">
+        <div class="news-card__pic">
+          <img class="news-card__img" src="images/news_3.jpg" alt="Новина 3">
+          <span class="news-card__tag">Практика</span>
+        </div>
+        <div class="news-card__body">
+          <span class="news-card__date">18.09.2026 · 15:33</span>
+          <h3 class="news-card__title">Новий набір на менторську програму з розробки сучасних вебзастосунків</h3>
+          <span class="news-card__cta">Читати повністю →</span>
+        </div>
+      </article>
+
+      <article class="news-card">
+        <div class="news-card__pic">
+          <img class="news-card__img" src="images/news_4.jpg" alt="Новина 4">
+          <span class="news-card__tag">Обмін</span>
+        </div>
+        <div class="news-card__body">
+          <span class="news-card__date">18.09.2026 · 14:26</span>
+          <h3 class="news-card__title">Відкрито реєстрацію на програму академічної мобільності Erasmus+ 2026</h3>
+          <span class="news-card__cta">Читати повністю →</span>
+        </div>
+      </article>
+
+      <article class="news-card">
+        <div class="news-card__pic">
+          <img class="news-card__img" src="images/news_5.jpg" alt="Новина 5">
+          <span class="news-card__tag">Форум</span>
+        </div>
+        <div class="news-card__body">
+          <span class="news-card__date">18.09.2026 · 12:20</span>
+          <h3 class="news-card__title">Осінній технологічний форум із хмарної архітектури та кіберзахисту</h3>
+          <span class="news-card__cta">Читати повністю →</span>
+        </div>
+      </article>
+
+      <article class="news-card">
+        <div class="news-card__pic">
+          <img class="news-card__img" src="images/news_6.jpg" alt="Новина 6">
+          <span class="news-card__tag">Проєкти</span>
+        </div>
+        <div class="news-card__body">
+          <span class="news-card__date">18.09.2026 · 10:45</span>
+          <h3 class="news-card__title">Переможці студентського конкурсу отримали підтримку на запуск вебплатформи</h3>
+          <span class="news-card__cta">Читати повністю →</span>
+        </div>
+      </article>
+
+      <article class="news-card">
+        <div class="news-card__pic">
+          <img class="news-card__img" src="images/news_7.jpg" alt="Новина 7">
+          <span class="news-card__tag">Лекція</span>
+        </div>
+        <div class="news-card__body">
+          <span class="news-card__date">18.09.2026 · 09:42</span>
+          <h3 class="news-card__title">Гостьова лекція про інженерну культуру та тестування REST API</h3>
+          <span class="news-card__cta">Читати повністю →</span>
+        </div>
+      </article>
+
+      <article class="news-card">
+        <div class="news-card__pic">
+          <img class="news-card__img" src="images/news_8.jpg" alt="Новина 8">
+          <span class="news-card__tag">Кампус</span>
+        </div>
+        <div class="news-card__body">
+          <span class="news-card__date">18.09.2026 · 09:17</span>
+          <h3 class="news-card__title">Відкрито оновлений студентський простір для командної роботи над проєктами</h3>
+          <span class="news-card__cta">Читати повністю →</span>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="bottom-bar">
+    <span>Максим Сапіга · КН-310 (ID #19)</span>
+    <a href="../index.html">Повернутися до реєстру робіт →</a>
+  </footer>
+</body>
+</html>
