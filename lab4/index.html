@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Лабораторна робота №4 — Функції у JavaScript</title>
+  <link rel="stylesheet" href="../styles.css">
+  <style>
+    .res-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 10px 12px;
+      border-bottom: 1px dashed var(--border);
+      font-size: 14px;
+    }
+    .res-line:last-child { border-bottom: none; }
+    .res-line code {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      background: var(--surface-tint);
+      border: 1px solid var(--border);
+      padding: 2px 7px;
+      border-radius: 5px;
+      margin-left: 6px;
+    }
+    .res-val {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      color: var(--forest);
+      background: var(--forest-soft);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 13px;
+    }
+    .test-controls {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      margin-bottom: 12px;
+    }
+    .test-controls label {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-muted);
+      margin-bottom: 4px;
+    }
+    .test-controls input {
+      width: 90px;
+      padding: 8px 10px;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 8px;
+      font-family: var(--font-mono);
+    }
+  </style>
+</head>
+<body>
+  <header class="top-strip">
+    <div class="top-strip__inner">
+      <a href="../index.html" class="mark-group">
+        <span class="mark-square">MS</span>
+        <span class="mark-text">← Реєстр робіт</span>
+      </a>
+      <a href="https://github.com/msapiha2024-source/web-college/tree/main/lab4" target="_blank" rel="noopener noreferrer" class="btn-sage">Код на GitHub ↗</a>
+    </div>
+  </header>
+
+  <main class="sub-wrap">
+    <header class="sub-intro">
+      <span class="hero-eyebrow">LAB 04 · JavaScript · Максим Сапіга (КН-310, #19)</span>
+      <h1>Функції у JavaScript</h1>
+      <p>Function Declaration, Function Expression, Arrow Functions, рекурсія, замикання та функції вищого порядку.</p>
+    </header>
+
+    <section class="sage-card">
+      <h2>Варіант 1</h2>
+      <div id="v1-box"></div>
+    </section>
+
+    <section class="sage-card">
+      <h2>Варіант 2</h2>
+      <div id="v2-box"></div>
+    </section>
+
+    <section class="sage-card">
+      <h2>Перевірка на довільних значеннях</h2>
+      <div class="test-controls">
+        <div>
+          <label for="pN">n (1..25)</label>
+          <input id="pN" type="number" value="7" min="1" max="25">
+        </div>
+        <div>
+          <label for="pA">a</label>
+          <input id="pA" type="number" value="2">
+        </div>
+        <div>
+          <label for="pB">b (r)</label>
+          <input id="pB" type="number" value="3">
+        </div>
+        <button type="button" id="runCalc" class="btn-forest">Обчислити →</button>
+      </div>
+      <pre class="term-output" id="calcTerm">Натисніть «Обчислити», щоб перевірити функції.</pre>
+    </section>
+  </main>
+
+  <script src="main.js"></script>
+</body>
+</html>
