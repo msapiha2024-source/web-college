@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Лабораторна робота №7 — Fetch API та MockAPI</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="top-strip">
+    <div class="top-strip__inner">
+      <div class="top-strip__left">
+        <a href="../index.html" class="top-strip__back">← Реєстр</a>
+        <h1 class="top-strip__title" id="mainHeader">Лабораторна №7 · Fetch API</h1>
+      </div>
+      <a href="https://github.com/msapiha2024-source/web-college/tree/main/lab7" target="_blank" rel="noopener noreferrer" class="top-strip__gh">GitHub ↗</a>
+    </div>
+  </header>
+
+  <main class="split-board">
+    <section>
+      <div class="list-header">
+        <h2>Завдання з MockAPI</h2>
+        <div class="pill-bar">
+          <button type="button" id="filterAll" class="pill-btn is-active">Усі</button>
+          <button type="button" id="filterMine" class="pill-btn">Тільки мої (#19)</button>
+        </div>
+      </div>
+      <div id="loadingIndicator" class="loading-note">Завантаження завдань із MockAPI...</div>
+      <div id="todoList" class="task-stack"></div>
+    </section>
+
+    <aside class="form-dock">
+      <h2 class="form-dock__title">Керування завданням</h2>
+      <form id="todoForm">
+        <div class="field">
+          <label for="title">Назва</label>
+          <input type="text" id="title" name="title" required placeholder="Введіть назву...">
+        </div>
+        <div class="field">
+          <label for="description">Опис</label>
+          <textarea id="description" name="description" placeholder="Опис завдання..."></textarea>
+        </div>
+        <div class="field-pair">
+          <div class="field">
+            <label for="tag">Тег</label>
+            <select id="tag" name="tag">
+              <option value="Навчання">Навчання</option>
+              <option value="Практика">Практика</option>
+              <option value="Робота">Робота</option>
+              <option value="Особисте">Особисте</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="deadline">Термін</label>
+            <input type="date" id="deadline" name="deadline">
+          </div>
+        </div>
+        <div class="dock-actions">
+          <button type="submit" class="btn btn--primary">
+            <svg class="btn__icon"><use href="img/sprite.svg#icon-save"></use></svg>
+            <span>Додати задачу</span>
+          </button>
+          <button type="reset" class="btn btn--reset">
+            <svg class="btn__icon"><use href="img/sprite.svg#icon-reset"></use></svg>
+            <span>Скинути</span>
+          </button>
+        </div>
+      </form>
+    </aside>
+  </main>
+
+  <template id="task-template">
+    <article class="task-card">
+      <div class="task-card__top">
+        <h3 class="task-card__title"></h3>
+        <span class="task-card__tag"></span>
+      </div>
+      <p class="task-card__desc"></p>
+      <div class="task-card__meta">
+        <span>ID: <strong class="task-card__id"></strong></span>
+        <span>Студент: #<strong class="task-card__userid"></strong></span>
+        <span>Термін: <strong class="task-card__deadline"></strong></span>
+        <span>Створено: <strong class="task-card__created"></strong></span>
+        <span class="task-card__status"></span>
+      </div>
+      <div class="task-card__actions">
+        <button type="button" class="btn btn--complete">
+          <svg class="btn__icon"><use href="img/sprite.svg#icon-checked"></use></svg>
+          <span>Виконано</span>
+        </button>
+        <button type="button" class="btn btn--edit">
+          <svg class="btn__icon"><use href="img/sprite.svg#icon-edit"></use></svg>
+          <span>Редагувати</span>
+        </button>
+        <button type="button" class="btn btn--delete">
+          <svg class="btn__icon"><use href="img/sprite.svg#icon-delete"></use></svg>
+          <span>Видалити</span>
+        </button>
+      </div>
+    </article>
+  </template>
+
+  <script src="js/index.js"></script>
+</body>
+</html>
